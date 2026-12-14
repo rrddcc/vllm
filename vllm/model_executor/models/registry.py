@@ -656,6 +656,10 @@ _MULTIMODAL_MODELS = {
         "vllm.models.step5",
         "Step5ForConditionalGeneration",
     ),
+    "StreamVADMistralQwen35ForConditionalGeneration": (
+        "stream_vad_mistral_qwen35",
+        "StreamVADMistralQwen35ForConditionalGeneration",
+    ),
     "UltravoxModel": ("ultravox", "UltravoxModel"),
     "VoxtralForConditionalGeneration": ("voxtral", "VoxtralForConditionalGeneration"),
     "VoxtralRealtimeGeneration": ("voxtral_realtime", "VoxtralRealtimeGeneration"),

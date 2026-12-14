@@ -232,6 +232,7 @@ _CONFIG_REGISTRY: dict[str, type[PreTrainedConfig]] = LazyConfigDict(
     step3p5="Step3p7TextConfig",  # Upstream class, hub remote code fails validation
     step5="Step5Config",
     step5_vl="Step5VLConfig",
+    stream_vad_25hz_mistral_125hz_qwen35="StreamVADMistralQwen35Config",
     ricursive="RicursiveConfig",
     **{"unlimited-ocr": "UnlimitedOCRConfig"},
     unlimited_ocr="UnlimitedOCRConfig",
