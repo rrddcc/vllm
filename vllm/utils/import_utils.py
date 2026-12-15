@@ -413,6 +413,9 @@ def _has_module(module_name: str) -> bool:
         if importlib.util.find_spec(module_name) is None:
             return False
         importlib.import_module(module_name)
+    except ModuleNotFoundError:
+        # Parent package missing (e.g. torchcodec uninstalled) — not an error.
+        return False
     except Exception:
         logger.warning(
             "Module %s was found but failed to import", module_name, exc_info=True
