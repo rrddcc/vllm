@@ -118,9 +118,12 @@ class StreamVADMultiModalProcessor(BaseMultiModalProcessor[StreamVADProcessingIn
                 )
             return [audio_token_id] * item.shape[0]
 
-        def get_replacement(item_idx: int) -> PromptUpdateDetails[list[int]]:
+        def get_replacement(item_idx: int) -> PromptUpdateDetails:
+            # Not Generic here (unlike omni 0.28); do not subscript at runtime.
             tokens = get_audio_tokens(item_idx)
-            return PromptUpdateDetails.select_token_id(tokens, audio_token_id)
+            return PromptUpdateDetails.select_token_id(
+                tokens, embed_token_id=audio_token_id
+            )
 
         return [
             PromptReplacement(
