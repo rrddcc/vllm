@@ -73,8 +73,8 @@ _CLASS_TO_MODULE: dict[str, str] = {
     "PixelShuffleSiglip2VisionConfig": "vllm.transformers_utils.configs.isaac",
     "RicursiveConfig": "vllm.transformers_utils.configs.ricursive",
     "SpeculatorsConfig": "vllm.transformers_utils.configs.speculators",
-    "StreamVADMistralQwen35Config": (
-        "vllm.transformers_utils.configs.stream_vad_mistral_qwen35"
+    "SenseNovaLiveConfig": (
+        "vllm.transformers_utils.configs.SenseNovaLive"
     ),
     "UltravoxConfig": "vllm.transformers_utils.configs.ultravox",
     "UnlimitedOCRConfig": "vllm.transformers_utils.configs.unlimited_ocr",
@@ -151,7 +151,7 @@ __all__ = [
     "PixelShuffleSiglip2VisionConfig",
     "RicursiveConfig",
     "SpeculatorsConfig",
-    "StreamVADMistralQwen35Config",
+    "SenseNovaLiveConfig",
     "UltravoxConfig",
     "UnlimitedOCRConfig",
     "Step3VLConfig",

@@ -8,10 +8,10 @@ from transformers.models.voxtral_realtime.configuration_voxtral_realtime import 
 )
 
 
-class StreamVADMistralQwen35Config(PretrainedConfig):
-    """Configuration for the StreamVAD Voxtral encoder and Qwen3.5 decoder."""
+class SenseNovaLiveConfig(PretrainedConfig):
+    """Configuration for the SenseNova-Live Voxtral encoder and Qwen3.5 decoder."""
 
-    model_type = "stream_vad_25hz_mistral_125hz_qwen35"
+    model_type = "SenseNovaLive"
     has_no_defaults_at_init = True
     attribute_map = {"audio_token_id": "audio_token_index"}
     sub_configs = {
@@ -84,4 +84,4 @@ class StreamVADMistralQwen35Config(PretrainedConfig):
         return self.text_config
 
 
-__all__ = ["StreamVADMistralQwen35Config"]
+__all__ = ["SenseNovaLiveConfig"]
