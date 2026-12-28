@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 
-"""StreamVAD audio embeddings with the native vLLM Qwen3.5 decoder."""
+"""SenseNova-Live audio embeddings with the native vLLM Qwen3.5 decoder."""
 
 from collections.abc import Iterable, Mapping, Sequence
 
@@ -51,7 +51,7 @@ from .utils import (
 )
 
 
-class StreamVADProcessingInfo(BaseProcessingInfo):
+class SenseNovaLiveProcessingInfo(BaseProcessingInfo):
     def get_data_parser(self) -> MultiModalDataParser:
         return MultiModalDataParser(
             expected_hidden_size=self.ctx.model_config.hf_text_config.hidden_size
@@ -71,7 +71,7 @@ class StreamVADProcessingInfo(BaseProcessingInfo):
         return {"audio": self.ctx.model_config.max_model_len}
 
 
-class StreamVADDummyInputsBuilder(BaseDummyInputsBuilder[StreamVADProcessingInfo]):
+class SenseNovaLiveDummyInputsBuilder(BaseDummyInputsBuilder[SenseNovaLiveProcessingInfo]):
     def get_dummy_text(self, mm_counts: Mapping[str, int]) -> str:
         config = self.info.ctx.model_config.hf_config
         tokenizer = self.info.get_tokenizer()
@@ -90,7 +90,7 @@ class StreamVADDummyInputsBuilder(BaseDummyInputsBuilder[StreamVADProcessingInfo
         return {"audio": [torch.zeros(seq_len, hidden_size) for _ in range(num_audios)]}
 
 
-class StreamVADMultiModalProcessor(BaseMultiModalProcessor[StreamVADProcessingInfo]):
+class SenseNovaLiveMultiModalProcessor(BaseMultiModalProcessor[SenseNovaLiveProcessingInfo]):
     def _get_mm_fields_config(
         self,
         hf_inputs: Mapping[str, NestedTensors],
@@ -135,12 +135,12 @@ class StreamVADMultiModalProcessor(BaseMultiModalProcessor[StreamVADProcessingIn
 
 
 @MULTIMODAL_REGISTRY.register_processor(
-    StreamVADMultiModalProcessor,
-    info=StreamVADProcessingInfo,
-    dummy_inputs=StreamVADDummyInputsBuilder,
+    SenseNovaLiveMultiModalProcessor,
+    info=SenseNovaLiveProcessingInfo,
+    dummy_inputs=SenseNovaLiveDummyInputsBuilder,
 )
 @support_torch_compile
-class StreamVADMistralQwen35ForConditionalGeneration(
+class SenseNovaLiveForConditionalGeneration(
     nn.Module,
     SupportsMultiModal,
     HasInnerState,
@@ -150,7 +150,7 @@ class StreamVADMistralQwen35ForConditionalGeneration(
     SupportsLoRA,
     SupportsReplaySSM,
 ):
-    """Decode cached StreamVAD embeddings with vLLM's native Qwen3.5."""
+    """Decode cached SenseNova-Live embeddings with vLLM's native Qwen3.5."""
 
     packed_modules_mapping = Qwen3_5ForCausalLM.packed_modules_mapping
     skip_warmup_audio_preprocessing = True
@@ -270,4 +270,4 @@ class StreamVADMistralQwen35ForConditionalGeneration(
         }
 
 
-__all__ = ["StreamVADMistralQwen35ForConditionalGeneration"]
+__all__ = ["SenseNovaLiveForConditionalGeneration"]
